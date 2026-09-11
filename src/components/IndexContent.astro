@@ -38,6 +38,8 @@ const {
 
 const coverConfig = themeConfig.cover || {};
 const advancedCarousel = coverConfig.advancedCarousel === true;
+// 顶部大底图使用 covers.config.ts 的图（headerCovers）；
+// 文章卡片封面始终使用默认的 6 张预设图（covers），两者互不影响。
 const headerCovers = advancedCarousel
   ? await resolveHeaderCovers({
       coverUrls: coverConfig.coverUrls,
@@ -62,7 +64,7 @@ for (const post of candidates) {
 
 const transformOptions = {
   encryptedExcerpt: t("post.encryptedExcerpt"),
-  resolveCover: (post: CollectionEntry<"posts">) => getPostCover(post, headerCovers),
+  resolveCover: (post: CollectionEntry<"posts">) => getPostCover(post),
   excerptSource: "default" as const,
   aiSummaries,
 };

@@ -1,3 +1,6 @@
+packages:
+  - "."
+
 # pnpm 配置：允许这些依赖执行 postinstall 构建脚本（下载/编译二进制）
 # 对应原 bun 的 trustedDependencies 语义；pnpm 11 使用 allowBuilds 格式
 allowBuilds:

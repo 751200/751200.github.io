@@ -1,0 +1,67 @@
+name: Deploy to GitHub Pages
+
+# 本工作流运行在【源码仓库】（如 751200/astro-blog），
+# 构建后将 dist/ 推送到【站点仓库】751200/751200.github.io（用户主页仓库）。
+#
+# 需要在本仓库 Settings → Secrets and variables → Actions 中配置：
+#   - DEPLOY_TOKEN : 一个具有 repo 权限的 Personal Access Token（PAT）
+#     用于向 751200.github.io 推送构建产物。
+#   - DEPLOY_REPO  : （可选）目标站点仓库，默认 751200/751200.github.io
+#
+# 站点仓库 751200.github.io 的 Pages 需设置为 “Deploy from a branch”，分支 main / 根目录。
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    name: Build & Deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.22.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build site
+        # build = astro build && pagefind --site ./dist
+        run: pnpm run build
+
+      - name: Deploy to 751200.github.io
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          # PAT：拥有目标仓库写权限，存在本仓库 Secrets.DEPLOY_TOKEN
+          personal_token: ${{ secrets.DEPLOY_TOKEN }}
+          # 目标站点仓库，可用 Variables.DEPLOY_REPO 覆盖
+          external_repository: ${{ vars.DEPLOY_REPO || '751200/751200.github.io' }}
+          publish_branch: main
+          publish_dir: ./dist
+          # 清空目标仓库中被删除的文件，保持与构建产物一致
+          force_orphan: false
+          user_name: "github-actions[bot]"
+          user_email: "github-actions[bot]@users.noreply.github.com"
+          commit_message: "deploy: ${{ github.event.head_commit.message || 'manual deploy' }}"

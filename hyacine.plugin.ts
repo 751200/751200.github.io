@@ -27,7 +27,7 @@ export default defineConfig({
   },
   plugins: [
     siteUptime({
-      siteCreatedAt: "2024-01-01T00:00:00Z",
+      siteCreatedAt: "2026-09-11T07:30:48Z",
       prefixText: "本站已运行",
     }),
     mouseFirework({
@@ -66,7 +66,7 @@ export default defineConfig({
     }),
     visibilityTitle({
       enable: true,
-      leaveTitle: "👀 你先忙，我等你回来~",
+      leaveTitle: "👀 我会一直看着你",
       returnTitle: "🎉 欢迎回来！",
       restoreDelay: 3000,
     }),
@@ -74,8 +74,8 @@ export default defineConfig({
       enable: true,
       urls: [
         {
-          name: "默认歌单",
-          url: "https://music.163.com/m/playlist?id=12834717281&creatorId=12676493230",
+          name: "我的专属歌单",
+          url: "https://music.163.com/m/playlist?id=2723148524",
         },
       ],
       preset: "shokax",

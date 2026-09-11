@@ -106,7 +106,7 @@ if (themeConfig.diagnostics?.suppressFsWatcherMaxListenersWarning !== false) {
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://preview.astro.kaitaku.xyz",
+  site: "https://751200.github.io",
   trailingSlash: "always",
   build: {
     format: "directory",
@@ -161,6 +161,12 @@ export default defineConfig({
         "csso",
         // jiti：lib/jiti.mjs 动态 require "../dist/babel.cjs"
         "jiti",
+        // vite-plugin-solid / babel-preset-solid：均为 CommonJS 模块（内部使用 require），
+        // dev 模式下若被 Vite 当作 ESM 打包会报 "require is not defined"。
+        // external 后回落 Node 原生 CJS 加载路径。
+        "vite-plugin-solid",
+        "babel-preset-solid",
+        "babel-plugin-jsx-dom-expressions",
       ],
     },
     resolve: {
