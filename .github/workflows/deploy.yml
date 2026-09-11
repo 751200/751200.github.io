@@ -1,14 +1,11 @@
 name: Deploy to GitHub Pages
 
-# 本工作流运行在【源码仓库】（如 751200/astro-blog），
-# 构建后将 dist/ 推送到【站点仓库】751200/751200.github.io（用户主页仓库）。
+# 源码与站点同仓库：751200/751200.github.io（GitHub 用户主页仓库）。
+# 使用官方 actions/deploy-pages + OIDC 部署，无需任何 Personal Access Token，
+# 也无需配置任何 Secret（GITHUB_TOKEN 由 Actions 自动签发，权限受下方 permissions 限制）。
 #
-# 需要在本仓库 Settings → Secrets and variables → Actions 中配置：
-#   - DEPLOY_TOKEN : 一个具有 repo 权限的 Personal Access Token（PAT）
-#     用于向 751200.github.io 推送构建产物。
-#   - DEPLOY_REPO  : （可选）目标站点仓库，默认 751200/751200.github.io
-#
-# 站点仓库 751200.github.io 的 Pages 需设置为 “Deploy from a branch”，分支 main / 根目录。
+# 一次性设置：仓库 Settings → Pages → Source 选择 “GitHub Actions”。
+# 之后每次 push 到 main 会自动构建并发布。
 
 on:
   push:
@@ -16,16 +13,23 @@ on:
       - main
   workflow_dispatch:
 
+# 部署到 GitHub Pages 所需的最小权限：
+#   - contents: read  ：读取源码
+#   - pages: write    ：发布 Pages
+#   - id-token: write ：OIDC，用短期令牌换取部署凭证（替代长期 PAT）
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
+# 同一时间只跑一个部署；不取消进行中的生产部署，避免站点处于半发布状态
 concurrency:
-  group: pages-deploy
-  cancel-in-progress: true
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
-    name: Build & Deploy
+  build:
+    name: Build
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -51,17 +55,21 @@ jobs:
         # build = astro build && pagefind --site ./dist
         run: pnpm run build
 
-      - name: Deploy to 751200.github.io
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          # PAT：拥有目标仓库写权限，存在本仓库 Secrets.DEPLOY_TOKEN
-          personal_token: ${{ secrets.DEPLOY_TOKEN }}
-          # 目标站点仓库，可用 Variables.DEPLOY_REPO 覆盖
-          external_repository: ${{ vars.DEPLOY_REPO || '751200/751200.github.io' }}
-          publish_branch: main
-          publish_dir: ./dist
-          # 清空目标仓库中被删除的文件，保持与构建产物一致
-          force_orphan: false
-          user_name: "github-actions[bot]"
-          user_email: "github-actions[bot]@users.noreply.github.com"
-          commit_message: "deploy: ${{ github.event.head_commit.message || 'manual deploy' }}"
+          path: dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
