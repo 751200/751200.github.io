@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
 import { currentLocale, t } from "@/i18n";
 
 interface Props {
@@ -35,7 +36,11 @@ const images =
   moment.data.images
     ?.map(resolveImageSrc)
     .filter((src): src is string => Boolean(src)) || [];
-const content = moment.body || "";
+
+// 渲染 Markdown 正文。
+// 注意：moment.body 是原始 Markdown 源码，直接 set:html 注入不会解析 Markdown，
+// GFM 删除线 ~~xxx~~、粗体、链接等都会以字面量形式显示。
+const { Content } = await render(moment);
 ---
 
 <article class="moment-card bg-grey-0">
@@ -49,7 +54,9 @@ const content = moment.body || "";
   </div>
 
   <div class="moment-content text-color">
-    {content && <div class="moment-text" set:html={content} />}
+    <div class="moment-text">
+      <Content />
+    </div>
 
     {
       images.length > 0 && (
@@ -133,7 +140,6 @@ const content = moment.body || "";
     font-size: 1rem;
     line-height: 1.75;
     word-break: break-word;
-    white-space: pre-wrap;
   }
 
   .moment-text :global(p) {
@@ -151,6 +157,11 @@ const content = moment.body || "";
 
   .moment-text :global(a:hover) {
     text-decoration: underline;
+  }
+
+  .moment-text :global(del) {
+    color: var(--note-text, var(--grey-5));
+    text-decoration-color: var(--note-text, var(--grey-5));
   }
 
   .moment-images {

@@ -156,7 +156,14 @@ const moments = defineCollection({
       date: z.coerce.date().refine((date) => !Number.isNaN(date.getTime()), {
         message: "Invalid date format",
       }),
-      images: z.array(z.union([z.string(), image()])).optional(),
+      // 顺序至关重要：image() 必须排在 z.string() 之前。
+      // Zod union 按声明顺序「先匹配先返回」，若 z.string() 在前，
+      // 形如 "../assets/images/x.jpg" 的本地相对路径会被直接吞成普通字符串，
+      // image() 永不触发 → 构建期不做图片处理，产物中是原始相对路径，
+      // 而 dist/assets/ 不存在（Astro 图片输出在 dist/_astro/）→ 页面 404 破图。
+      // image() 只接受相对路径，因此外链（https://）与绝对路径（/x.jpg）
+      // 仍会自然落到 z.string() 分支。
+      images: z.array(z.union([image(), z.string()])).optional(),
     }),
 });
 
