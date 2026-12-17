@@ -60,13 +60,13 @@
 .floating-toolbar .tool button:hover,
 .floating-toolbar .tool button:focus-visible {
   color: var(--primary-color);
-  background: var(--color-pink-light);
-  box-shadow: 0 0.5rem 1rem var(--color-pink-light-a3);
+  background: var(--color-blue-light);
+  box-shadow: 0 0.5rem 1rem var(--color-blue-light-a3);
 }
 
 .floating-toolbar .tool button.active {
   color: var(--primary-color);
-  background: var(--color-pink-light);
+  background: var(--color-blue-light);
 }
 
 .floating-toolbar .percent {

@@ -24,7 +24,7 @@ export default defineConfig({
     since: 2026,
     icon: {
       name: "sakura rotate",
-      color: "var(--color-pink)",
+      color: "var(--primary-color)",
     },
     count: true,
     powered: true,

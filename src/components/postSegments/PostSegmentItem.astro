@@ -150,8 +150,7 @@ const {
     border-radius: 0 1rem;
     background-image: linear-gradient(
       to right,
-      var(--color-orange) 0,
-      var(--color-pink) 100%
+      var(--brand-gradient-to) 0, var(--brand-gradient-from) 100%
     );
   }
 
@@ -217,7 +216,7 @@ const {
     font-size: 1.25rem;
     font-weight: 600;
     line-height: 1.4;
-    color: var(--primary-color, var(--color-pink));
+    color: var(--primary-color);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -230,7 +229,7 @@ const {
   }
 
   h3 a:hover {
-    color: var(--color-orange);
+    color: var(--primary-color);
   }
 
   .excerpt {
@@ -281,8 +280,7 @@ const {
     color: var(--grey-0);
     background-image: linear-gradient(
       to right,
-      var(--color-pink) 0,
-      var(--color-orange) 100%
+      var(--brand-gradient-from) 0, var(--brand-gradient-to) 100%
     );
     text-decoration: none;
     font-size: 0.875rem;

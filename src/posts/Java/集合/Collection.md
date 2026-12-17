@@ -2,13 +2,13 @@
 title: Collection
 date: 2026-03-12 17:00:00
 tags:
-- Java
-- Collection
-- 集合
+  - Java
+  - Collection
+  - 集合
 categories:
-- Java
-- 集合
+  - "${folder}"
 ---
+
 ## ArrayList 和LinkedList的区别是什么
 
 ###  底层数据结构

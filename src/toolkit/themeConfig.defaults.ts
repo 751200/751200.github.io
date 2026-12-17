@@ -80,7 +80,7 @@ export const DEFAULT_THEME_CONFIG: ShokaXThemeConfig = {
     since: 2025,
     icon: {
       name: "sakura rotate",
-      color: "var(--color-pink)",
+      color: "var(--primary-color)",
     },
     count: true,
     powered: true,

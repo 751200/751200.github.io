@@ -5,6 +5,7 @@
 ## 已完成
 
 ### 1. 文章迁移
+
 - 全部 12 篇文章已复制到 `src/posts/`，保留原有目录结构：
   - 根目录：`2026-03-13-jmm-java内存模型.md` 等 5 篇
   - `java基础/反射.md`
@@ -19,6 +20,7 @@
 - 原 Hexo 项目（`home_resource/`）**未删除**，作为备份保留。
 
 ### 2. 站点配置（`src/theme.config.ts`）
+
 - 站点名：也没想好
 - 副标题：没想好写什么
 - 作者：751200
@@ -28,15 +30,18 @@
 - ICP 备案：已关闭（如需开启请填写备案号）
 
 ### 3. 插件配置（`hyacine.plugin.ts`）
+
 - 音乐播放器：已换成你的网易云歌单 `2723148524`
 - 其他插件（站点运行时间、鼠标烟花、文章时效提醒、访问统计、可见度标题等）保持默认
 
 ### 4. 部署配置（`astro.config.mjs`）
+
 - `site` 已改为 `https://751200.github.io`
 
 ## 待你手动处理
 
 ### 评论系统（Waline）
+
 `hyacine.plugin.ts` 中 `walineComments` 的 `serverURL` 目前为空，评论区不会显示。
 如需评论功能，请部署一个 Waline 服务端（推荐 Vercel 一键部署），然后填入：
 
@@ -48,6 +53,7 @@ walineComments({
 ```
 
 ### GitHub Pages 部署
+
 1. 在 GitHub 仓库 `751200/751200.github.io` 中配置 Pages 使用 GitHub Actions。
 2. 参考 `astro-blog` 自带的 `.github/` 工作流，或使用 `withastro/action`。
 3. 构建产物在 `dist/` 目录。
@@ -63,12 +69,12 @@ pnpm run preview  # 预览构建产物
 
 ## 与 Hexo 版的差异
 
-| 项目 | Hexo (ShokaX) | Astro (ShokaX) |
-|------|---------------|----------------|
-| 文章目录 | `source/_posts/` | `src/posts/` |
-| 站点配置 | `_config.yml` | `src/theme.config.ts` |
+| 项目     | Hexo (ShokaX)        | Astro (ShokaX)        |
+| -------- | -------------------- | --------------------- |
+| 文章目录 | `source/_posts/`     | `src/posts/`          |
+| 站点配置 | `_config.yml`        | `src/theme.config.ts` |
 | 主题配置 | `_config.shokax.yml` | `src/theme.config.ts` |
-| 插件配置 | `_config.yml` 内 | `hyacine.plugin.ts` |
-| 构建命令 | `hexo g` | `pnpm run build` |
-| 本地预览 | `hexo s` | `pnpm run dev` |
-| 输出目录 | `public/` | `dist/` |
+| 插件配置 | `_config.yml` 内     | `hyacine.plugin.ts`   |
+| 构建命令 | `hexo g`             | `pnpm run build`      |
+| 本地预览 | `hexo s`             | `pnpm run dev`        |
+| 输出目录 | `public/`            | `dist/`               |

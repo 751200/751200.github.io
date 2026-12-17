@@ -53,7 +53,7 @@
   background: linear-gradient(
     145deg,
     color-mix(in srgb, var(--grey-1) 94%, var(--color-cyan-light) 6%),
-    color-mix(in srgb, var(--grey-2) 92%, var(--color-pink-light) 8%)
+    color-mix(in srgb, var(--grey-2) 92%, var(--color-blue-light) 8%)
   );
   box-shadow: var(--search-panel-shadow), var(--search-panel-inset);
   backdrop-filter: blur(20px) saturate(180%);
@@ -78,7 +78,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--color-red);
+  color: var(--primary-color);
   pointer-events: none;
 }
 
@@ -92,7 +92,7 @@
   height: 0.625rem;
   width: 4.5rem;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--color-red), transparent);
+  background: linear-gradient(90deg, var(--primary-color), transparent);
   opacity: 0.5;
 }
 
@@ -122,9 +122,9 @@
 .search-panel__close:hover,
 .search-panel__close:focus-visible {
   transform: translateY(-1px) scale(1.03);
-  border-color: color-mix(in srgb, var(--color-red) 30%, var(--grey-4));
-  background: color-mix(in srgb, var(--color-red-a1) 55%, var(--grey-1));
-  color: var(--color-red);
+  border-color: color-mix(in srgb, var(--primary-color) 30%, var(--grey-4));
+  background: color-mix(in srgb, var(--color-blue-a1) 55%, var(--grey-1));
+  color: var(--primary-color);
   box-shadow: var(--search-accent-shadow);
   outline: none;
 }
@@ -161,17 +161,17 @@
   flex-direction: column;
   width: 100%;
   --pagefind-ui-scale: 1;
-  --pagefind-ui-primary: var(--color-red);
+  --pagefind-ui-primary: var(--primary-color);
   --pagefind-ui-text: var(--text-color);
   --pagefind-ui-secondary: var(--grey-6);
-  --pagefind-ui-accent: color-mix(in srgb, var(--color-red) 24%, transparent);
+  --pagefind-ui-accent: color-mix(in srgb, var(--primary-color) 24%, transparent);
   --pagefind-ui-background: color-mix(in srgb, var(--grey-0) 92%, transparent);
   --pagefind-ui-background-alt: color-mix(in srgb, var(--grey-1) 92%, transparent);
   --pagefind-ui-border: color-mix(in srgb, var(--grey-4) 25%, transparent);
-  --pagefind-ui-border-focus: color-mix(in srgb, var(--color-red) 34%, var(--grey-4));
+  --pagefind-ui-border-focus: color-mix(in srgb, var(--primary-color) 34%, var(--grey-4));
   --pagefind-ui-tag: color-mix(in srgb, var(--grey-2) 90%, transparent);
   --pagefind-ui-link: var(--text-color);
-  --pagefind-ui-link-hover: var(--color-red);
+  --pagefind-ui-link-hover: var(--primary-color);
   --pagefind-ui-border-width: 1px;
   --pagefind-ui-border-radius: 0.9rem;
   --pagefind-ui-font: inherit;
@@ -182,17 +182,17 @@
 }
 
 :root[data-theme="dark"] .pagefind-component-shell {
-  --pagefind-ui-primary: color-mix(in srgb, var(--color-red) 88%, #ffffff 12%);
+  --pagefind-ui-primary: color-mix(in srgb, var(--primary-color) 88%, #ffffff 12%);
   --pagefind-ui-text: var(--grey-8);
   --pagefind-ui-secondary: var(--grey-6);
-  --pagefind-ui-accent: color-mix(in srgb, var(--color-red) 35%, transparent);
+  --pagefind-ui-accent: color-mix(in srgb, var(--primary-color) 35%, transparent);
   --pagefind-ui-background: color-mix(in srgb, var(--grey-2) 86%, #000000 14%);
   --pagefind-ui-background-alt: color-mix(in srgb, var(--grey-3) 82%, #000000 18%);
   --pagefind-ui-border: color-mix(in srgb, var(--grey-5) 56%, transparent);
-  --pagefind-ui-border-focus: color-mix(in srgb, var(--color-red) 52%, var(--grey-5));
+  --pagefind-ui-border-focus: color-mix(in srgb, var(--primary-color) 52%, var(--grey-5));
   --pagefind-ui-tag: color-mix(in srgb, var(--grey-3) 75%, transparent);
   --pagefind-ui-link: var(--grey-8);
-  --pagefind-ui-link-hover: color-mix(in srgb, var(--color-red) 84%, #fff 16%);
+  --pagefind-ui-link-hover: color-mix(in srgb, var(--primary-color) 84%, #fff 16%);
   --pagefind-ui-muted: var(--grey-6);
 }
 

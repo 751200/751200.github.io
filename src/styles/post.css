@@ -81,7 +81,7 @@
 }
 
 .breadcrumb span.current {
-  background-color: var(--color-red-a1);
+  background-color: var(--color-blue-a1);
   border-radius: 0.625rem;
   padding: 0 0.625rem;
   transition: all 0.3s ease;
@@ -96,7 +96,7 @@
 }
 
 .breadcrumb span.current:hover {
-  background-color: var(--color-red-a3);
+  background-color: var(--color-blue-a3);
 }
 
 /* Post Header */
@@ -182,7 +182,7 @@
   height: 100%;
   width: 0;
   right: 0;
-  background: var(--color-red-a1);
+  background: var(--color-blue-a1);
   border-radius: 0.25rem;
   transition: all 0.3s ease;
 }
@@ -585,7 +585,7 @@
 
 .md ul > li:not(.quiz-option):not(.tab-nav-item):hover::before,
 .md dl dt:hover::before {
-  background: var(--color-pink);
+  background: var(--primary-color);
 }
 
 /* Ordered Lists */
@@ -612,7 +612,7 @@
 
 .md ol > li:hover::before {
   color: var(--grey-1);
-  background: var(--color-pink);
+  background: var(--primary-color);
 }
 
 /* Definition Lists */
@@ -643,7 +643,7 @@
 .md li ol > li:hover::before,
 .md dd ol > li:hover::before {
   background: none;
-  color: var(--color-pink);
+  color: var(--primary-color);
 }
 
 /* Special List Items */

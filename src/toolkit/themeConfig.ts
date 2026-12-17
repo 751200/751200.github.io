@@ -499,10 +499,10 @@ export type ThemeUserConfig<T> = T extends Primitive
 export type ShokaXThemeUserConfig = ThemeUserConfig<ShokaXThemeConfig>;
 
 const DEFAULT_THEME_COLORS = {
-  footerIcon: "var(--color-pink)",
+  footerIcon: "var(--primary-color)",
   tagCloudStart: "var(--grey-6)",
   tagCloudEnd: "var(--color-blue)",
-  social: "var(--color-pink)",
+  social: "var(--primary-color)",
   friend: "var(--color-blue)",
 } as const satisfies Record<string, ThemeColorValue>;
 

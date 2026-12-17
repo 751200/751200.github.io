@@ -2,13 +2,13 @@
 title: ArrayList
 date: 2026-03-12 17:00:00
 tags:
-- Java
-- 反射
-- ArrayList
+  - Java
+  - 集合
+  - ArrayList
 categories:
-- Java
-- 反射
+  - "${folder}"
 ---
+
 ## 变量
 
 ```
@@ -18,10 +18,10 @@ categories:
 
  	//新建对象时传入的size为0就会用这给elementData赋值
     private static final Object[] EMPTY_ELEMENTDATA = {};
-    
+
     //无参构造用，新对象会先分配空数组而不是10大小的数组
     private static final Object[] DEFAULT_EMPTY_ELEMENTDATA = {}
-    
+
     //数据本体了
     transient Object[] elementData;
 
@@ -133,12 +133,12 @@ categories:
         if (minCapacity - elementData.length > 0)
             grow(minCapacity);
     }
-    
-    
+
+
     private void grow(int minCapacity) {
         int oldCapacity = elementData.length;
         int newCapacity = oldCapacity + (oldCapacity >> 1);
-        
+
         if (newCapacity - minCapacity < 0)//第一次会进
             newCapacity = minCapacity;
         if (newCapacity - MAX_ARRAY_SIZE > 0)
@@ -170,12 +170,10 @@ String[] array = list.toArray(new String[list.size()]);
 
 ### 拷贝
 
-  
 ● 用Arrays.asList转List后,如果修改了数组内容,list受影响吗
 
 影响，只是吧list对象里面的elementData指向了该数组
 
-  
 ● List用toArray转数组后,如果修改了List内容,数组受影响吗
 
 不影响

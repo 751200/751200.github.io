@@ -260,13 +260,13 @@
 }
 
 .menu .item.active {
-  background: linear-gradient(to right, var(--color-pink), var(--color-orange));
+  background: linear-gradient(to right, var(--brand-gradient-from), var(--brand-gradient-to));
   color: var(--grey-0);
-  box-shadow: 0 0.25rem 0.625rem var(--color-pink-a3);
+  box-shadow: 0 0.25rem 0.625rem var(--color-blue-a3);
 }
 
 .menu .item.active:hover {
-  box-shadow: 0 0 0.75rem var(--color-pink);
+  box-shadow: 0 0 0.75rem var(--primary-color);
   color: var(--grey-0);
 }
 
@@ -293,13 +293,13 @@
 
 .tab .item:hover,
 .tab .item.active {
-  background: linear-gradient(to right, var(--color-pink), var(--color-orange));
+  background: linear-gradient(to right, var(--brand-gradient-from), var(--brand-gradient-to));
   color: var(--grey-0);
-  box-shadow: 0 0.25rem 0.625rem var(--color-pink-a3);
+  box-shadow: 0 0.25rem 0.625rem var(--color-blue-a3);
 }
 
 .tab .item.active:hover {
-  box-shadow: 0 0 0.75rem var(--color-pink);
+  box-shadow: 0 0 0.75rem var(--primary-color);
 }
 
 /* ===== SidebarQuick ===== */
@@ -405,7 +405,7 @@
   content: "";
   height: 100%;
   width: 0.125rem;
-  background: var(--color-red-a3);
+  background: var(--color-blue-a3);
   position: absolute;
   left: -0.875rem;
   top: 0.5rem;
@@ -447,7 +447,7 @@
   height: 120%;
   position: absolute;
   transform: rotate(45deg);
-  background-color: var(--social-color, var(--color-pink));
+  background-color: var(--social-color, var(--primary-color));
   transition: all 0.35s cubic-bezier(0.31, -0.105, 0.43, 1.59);
 }
 

@@ -17,7 +17,7 @@ function SidebarSocial(props: SidebarSocialProps) {
       const safeColor = link.color
         ? sanitizeThemeColor(
             link.color,
-            "var(--color-pink)",
+            "var(--primary-color)",
             `sidebar.social.${name}.color(runtime)`,
           )
         : undefined;

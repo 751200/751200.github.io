@@ -2,29 +2,30 @@
 title: 线程安全-synchronized关键字
 date: 2026-03-12 17:00:00
 tags:
-- Java
-- 并发
+  - Java
+  - 并发
 categories:
-- Java
-- 并发
+  - "${folder}"
 ---
+
 ## synchronized关键字
 
 用于在多线程环境下保证线程的安全性，它可以保证在同一时刻只有一个线程可以进入被synchronized修饰的方法或代码块。（还好我想了一下，只保证在一个jvm进程内有效）
 
 也就是说特性有两点，这也是**线程安全的原理**
 
-*   互斥
-    
-    同一时间只有一个线程可以进入代码块
-*   可见性
-    
-    必须刷新到主内存，其他线程可见
+- 互斥
+
+  同一时间只有一个线程可以进入代码块
+
+- 可见性
+
+  必须刷新到主内存，其他线程可见
 
 ### 使用
 
 1.  修饰实例方法，锁对象是**实例this**
-    
+
     ```java
     public synchronized void method() {
     }
@@ -34,8 +35,9 @@ categories:
         }
     }
     ```
+
 2.  修饰静态方法，锁对象是**Class对象**
-    
+
     ```java
     public static synchronized void method() {
     }
@@ -43,8 +45,9 @@ categories:
     synchronized(ClassName.class) {
     }
     ```
+
 3.  修饰代码块，任意对象，关键在于锁的是对象，不是代码
-    
+
     ```
     synchronized(lock) {
         // critical section
@@ -89,11 +92,11 @@ JVM字节码中，获取monitor依靠这两个jvm指令
 ↓(自旋很多次仍然拿不到锁，使用Monitor，会阻塞线程，进入内核态）  
 重量级锁
 
-| 锁   | 说明  |
-| --- | --- |
-| 偏向锁 | 只有一个线程 |
-| 轻量级锁 | 少量竞争 |
-| 重量级锁 | 多线程竞争 |
+| 锁       | 说明         |
+| -------- | ------------ |
+| 偏向锁   | 只有一个线程 |
+| 轻量级锁 | 少量竞争     |
+| 重量级锁 | 多线程竞争   |
 
 ### 对象头mark word（optional）
 

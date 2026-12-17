@@ -81,7 +81,7 @@ textarea {
 }
 
 ::selection {
-  background: var(--color-orange);
+  background: var(--primary-color);
   color: var(--grey-2);
 }
 
